@@ -1,0 +1,11 @@
+# Tool 5: character_forge_tool (Option A: 3D-Aware Angle Pack + Option C1: .dfm Trainer)
+# Targeted for NVIDIA RTX 5060 Ti (CUDA 12.8 / 13) — 100% offline.
+# Local .venv uses deepreals_shared_gpu.pth to share the already-installed local GPU packages
+# from Tool 1 (ONNX Runtime CUDA 13 + OpenCV + SciPy) and Tool 2 (PyTorch cu128) without duplicating GBs.
+
+numpy>=2.0
+scipy>=1.14
+opencv-python-headless>=4.10
+onnxruntime-gpu>=1.20
+tqdm>=4.66
+Pillow>=10.0

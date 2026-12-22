@@ -1,0 +1,19 @@
+# Self-contained dependencies for facefusion_tool (Tool 1)
+# Targeted for NVIDIA RTX 5060 Ti (CUDA 13+) inside local .venv
+
+gradio-rangeslider==0.0.8
+gradio==5.50.0
+numpy==2.5.4
+onnx==1.23.2
+onnxruntime-gpu==1.31.0
+opencv-python-headless==5.0.0.93
+tqdm==4.70.1
+scipy==1.18.1
+
+# Local CUDA 13 & cuDNN 9 runtime libraries (no global CUDA toolkit required)
+nvidia-cublas>=13.0
+nvidia-cuda-nvrtc>=13.0
+nvidia-cuda-runtime>=13.0
+nvidia-cudnn-cu13>=9.0
+nvidia-cufft>=12.0
+nvidia-curand>=10.4

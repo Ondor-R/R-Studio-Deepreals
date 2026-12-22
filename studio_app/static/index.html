@@ -1,0 +1,1376 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>R - STUDIO · Deepreals Offline Suite</title>
+  <link rel="stylesheet" href="/static/fonts/fonts.css?v=2.8" />
+  <link rel="stylesheet" href="/static/styles.css?v=2.16" />
+</head>
+<body class="is-landing">
+  <!-- TOPBAR -->
+  <header class="topbar">
+    <div class="brand" title="Deepreals Studio · 100% Local & Offline · Temporary Session Inputs">
+      <h1 class="brand-logo">
+        <span class="brand-r">R</span>
+        <span class="brand-dash">-</span>
+        <span class="brand-studio">STUDIO</span>
+      </h1>
+    </div>
+
+    <nav class="tabs" id="main-tabs" aria-label="Main navigation">
+      <button type="button" class="tab-btn active" data-tab="studio">Studio</button>
+      <button type="button" class="tab-btn" data-tab="outputs">Outputs</button>
+      <button type="button" class="tab-btn" data-tab="guide">Help</button>
+      <button type="button" class="tab-btn tab-icon" data-tab="settings" title="Settings" aria-label="Settings">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true">
+          <path d="M19.14 12.94c.04-.31.06-.63.06-.94s-.02-.63-.06-.94l2.03-1.58a.49.49 0 0 0 .12-.61l-1.92-3.32a.49.49 0 0 0-.59-.22l-2.39.96a7.02 7.02 0 0 0-1.62-.94l-.36-2.54a.484.484 0 0 0-.48-.41h-3.84a.484.484 0 0 0-.48.41l-.36 2.54c-.59.24-1.13.57-1.62.94l-2.39-.96a.49.49 0 0 0-.59.22L2.74 8.87a.48.48 0 0 0 .12.61l2.03 1.58c-.04.31-.06.63-.06.94s.02.63.06.94l-2.03 1.58a.49.49 0 0 0-.12.61l1.92 3.32c.12.22.37.29.59.22l2.39-.96c.5.38 1.03.7 1.62.94l.36 2.54c.05.24.24.41.48.41h3.84c.24 0 .44-.17.48-.41l.36-2.54c.59-.24 1.13-.56 1.62-.94l2.39.96c.22.08.47 0 .59-.22l1.92-3.32a.48.48 0 0 0-.12-.61l-2.01-1.58zM12 15.6A3.6 3.6 0 1 1 12 8.4a3.6 3.6 0 0 1 0 7.2z"/>
+        </svg>
+      </button>
+    </nav>
+
+    <div class="topbar-right">
+      <div class="status-pills" id="status-pills">
+        <span class="pill"><span class="status-dot"></span><span class="status-text">Checking tools...</span></span>
+      </div>
+      <button type="button" class="btn btn-sm btn-clear-session" id="btn-clear-session" title="Wipe all temporary uploaded inputs from this session">Clear Session</button>
+    </div>
+  </header>
+
+  <main class="page-main">
+    <!-- ==================== TAB 1: STUDIO ==================== -->
+    <section class="tab-panel active" id="tab-studio">
+      <!-- BAND 1 (LIGHT #E8ECF4 + HERO + 5 GREY LINES + DOODLES): MAIN STUDIO PIPELINE -->
+      <div class="page-band band-light studio-band-light">
+        <div class="studio-bg-texture" aria-hidden="true"></div>
+        <div class="landing-x-stack" aria-hidden="true">
+          <img class="landing-x" src="/static/assets/sticker-x.png?v=2.9" alt="" />
+          <img class="landing-x" src="/static/assets/sticker-x.png?v=2.9" alt="" />
+          <img class="landing-x" src="/static/assets/sticker-x.png?v=2.9" alt="" />
+        </div>
+        <div class="studio-hero" aria-hidden="true">
+          <div class="studio-hero-inner">
+            <img class="hero-bang" src="/static/assets/sticker-bang.png?v=2.9" alt="" />
+            <div class="studio-hero-title-wrap">
+              <div class="studio-hero-title">
+                <span class="hero-deep">DEEP</span><span class="hero-reals">REALS</span>
+              </div>
+              <div class="landing-byline">By Ondor - <span class="byline-r">R</span></div>
+            </div>
+          </div>
+          <img class="landing-devil" src="/static/assets/sticker-devil.png?v=2.9" alt="" />
+        </div>
+        <div class="studio-stripes" aria-hidden="true">
+          <span class="bg-line"></span>
+          <span class="bg-line"></span>
+          <span class="bg-line"></span>
+          <span class="bg-line"></span>
+          <span class="bg-line"></span>
+        </div>
+        <div class="landing-bottom-bar" aria-hidden="true"></div>
+        <div class="container studio-container">
+          <div class="studio-grid">
+            <!-- LEFT COLUMN: SOURCE + OUTPUT MODE + OPTIONAL SUB-SOURCES -->
+            <div class="col-main">
+              <!-- 1. FACE SOURCE PHOTOS OR SAVED CHARACTER (.DFM) -->
+              <div class="card ticket">
+                <div class="ticket-head">
+                  <h2>
+                    <span class="title-with-help">Face Source <button type="button" class="guide-chip" data-guide="dict-face-sources" title="Open Face Source in Help">?</button></span>
+                  </h2>
+                  <div class="segmented" id="face-source-mode">
+                    <button type="button" class="seg-btn active" data-srcmode="photos">Photos</button>
+                    <button type="button" class="seg-btn" data-srcmode="dfm">Character (.dfm)</button>
+                  </div>
+                </div>
+                <div class="ticket-body">
+                  <!-- === PHOTOS MODE === -->
+                  <div id="source-mode-photos">
+                    <div class="section-desc">
+                      Upload one or more photos of the person whose face you want to swap onto the target. Uploaded files stay temporary for this session only. Use <strong>+ Add Batch</strong> when swapping multiple people in one video.
+                    </div>
+                    <div class="inline-controls" style="margin-bottom: 12px;">
+                      <button type="button" class="btn btn-sm btn-secondary" id="btn-add-batch" title="Add another face batch for multi-subject video swaps">+ Add Batch</button>
+                      <button type="button" class="btn btn-sm btn-secondary" id="btn-prepare-batch" title="Filter blurry photos and synthesize missing head angles">
+                        Curate &amp; Add Angles
+                      </button>
+                    </div>
+                    <div class="row-2">
+                      <div class="field">
+                        <label for="primary-batch">
+                          Face Batch
+                        </label>
+                        <select id="primary-batch"></select>
+                      </div>
+                      <div class="field">
+                        <label>Add Face Photo(s)</label>
+                        <div class="dropzone mini" id="dz-source">
+                          <span>Drop face photo(s) here or click to browse</span>
+                          <input type="file" id="inp-source-upload" accept="image/*" multiple hidden />
+                        </div>
+                      </div>
+                    </div>
+                    <div class="thumb-strip" id="source-batch-thumbs"></div>
+                  </div>
+
+                  <!-- === SAVED CHARACTER (.DFM) MODE === -->
+                  <div id="source-mode-dfm" class="hidden">
+                    <div class="section-desc">
+                      Use a saved reusable <strong>.dfm Character</strong> trained once on a face. Works across any video or still image with smooth motion and faster GPU renders.
+                    </div>
+                    <div class="row-2">
+                      <div class="field">
+                        <label for="dfm-character-select">Saved Character (.dfm)</label>
+                        <select id="dfm-character-select"></select>
+                      </div>
+                      <div class="field">
+                        <label>Character Morph Strength: <strong id="lbl-dfm-morph">100</strong>%</label>
+                        <input type="range" id="dfm-morph" min="0" max="100" step="5" value="100" />
+                      </div>
+                    </div>
+                    <div class="field" style="margin-bottom: 0;">
+                      <label>Import .dfm Character <span class="muted">(saved to outputs/characters)</span></label>
+                      <div class="dropzone mini" id="dz-import-dfm">
+                        <span>Drop a .dfm character model here or click to import</span>
+                        <input type="file" id="inp-import-dfm" accept=".dfm" hidden />
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+          <!-- 2. TARGET MEDIA -->
+          <div class="card ticket">
+            <div class="ticket-head">
+              <h2>
+                <span class="title-with-help">Target Media <button type="button" class="guide-chip" id="title-output-target" data-guide="dict-image-studio" title="Open Target Media in Help">?</button></span>
+              </h2>
+              <div class="segmented" id="output-mode-switch">
+                <button type="button" class="seg-btn active" data-mode="image">Still Image</button>
+                <button type="button" class="seg-btn" data-mode="video">Video</button>
+              </div>
+            </div>
+            <div class="ticket-body">
+              <div class="section-desc">
+                Choose <strong>Still Image</strong> or <strong>Video</strong>, then upload the media you want to edit or face-swap. Uploaded target files are temporary and cleared on restart.
+              </div>
+
+              <!-- === IMAGE MODE PANEL === -->
+              <div id="mode-image-panel">
+                <div class="row-2">
+                  <div class="field">
+                    <label>Add Target Image(s)</label>
+                    <div class="dropzone" id="dz-target-image">
+                      <span>Drop target photo(s) here or click to browse</span>
+                      <input type="file" id="inp-target-image" accept="image/*" multiple hidden />
+                    </div>
+                  </div>
+                  <div class="field">
+                    <label>Uploaded Target Image(s) <span class="muted">(click to select)</span></label>
+                    <div class="asset-grid compact" id="target-image-picker"></div>
+                  </div>
+                </div>
+
+                <div class="divider"></div>
+                <h3 class="section-label">
+                  <span class="title-with-help">Optional Image Edits <button type="button" class="guide-chip" data-guide="dict-image-studio" title="Open Image Editing in Help">?</button></span>
+                </h3>
+                <div class="section-desc compact">
+                  Optionally drop visual references to transfer an outfit, body pose, hairstyle (1–4 photos), or style before the final face swap. Leave all boxes empty to run face swap only.
+                </div>
+
+                <div class="row-2">
+                  <div class="field">
+                    <label>Clothes <span class="muted">(optional)</span></label>
+                    <div class="slot-box" id="slot-clothes">
+                      <div class="dropzone mini" id="dz-clothes">
+                        <span>Drop / click clothes image</span>
+                        <input type="file" id="inp-clothes" accept="image/*" hidden />
+                      </div>
+                      <div class="slot-preview hidden" id="prev-clothes"></div>
+                    </div>
+                  </div>
+                  <div class="field">
+                    <label>Pose <span class="muted">(optional)</span></label>
+                    <div class="slot-box" id="slot-poses">
+                      <div class="dropzone mini" id="dz-poses">
+                        <span>Drop / click pose image</span>
+                        <input type="file" id="inp-poses" accept="image/*" hidden />
+                      </div>
+                      <div class="slot-preview hidden" id="prev-poses"></div>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="row-2">
+                  <div class="field">
+                    <label>Hair Reference(s) <span class="muted">(optional · 1–4 photos)</span></label>
+                    <div class="dropzone mini" id="dz-hair_refs">
+                      <span>Drop 1 or more hair reference photo(s)</span>
+                      <input type="file" id="inp-hair_refs" accept="image/*" multiple hidden />
+                    </div>
+                    <div class="thumb-strip" id="hair-ref-thumbs"></div>
+                  </div>
+                  <div class="field">
+                    <label>Extra Reference <span class="muted">(optional)</span></label>
+                    <div class="slot-box" id="slot-extra_ref">
+                      <div class="dropzone mini" id="dz-extra_ref">
+                        <span>Drop / click accessory or style ref</span>
+                        <input type="file" id="inp-extra_ref" accept="image/*" hidden />
+                      </div>
+                      <div class="slot-preview hidden" id="prev-extra_ref"></div>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="row-3">
+                  <div class="field">
+                    <label>Output Scale: <strong id="lbl-img-size">1024</strong> px</label>
+                    <input type="range" id="img-size" min="512" max="1280" step="128" value="1024" />
+                  </div>
+                  <div class="field check-field">
+                    <label><input type="checkbox" id="img-use-lora" checked /> 4-Step Fast LoRA</label>
+                  </div>
+                  <div class="field check-field">
+                    <label><input type="checkbox" id="img-apply-faceswap" checked /> Apply Final Face Swap</label>
+                  </div>
+                </div>
+              </div>
+
+              <!-- === VIDEO MODE PANEL === -->
+              <div id="mode-video-panel" class="hidden">
+                <div class="row-2">
+                  <div class="field">
+                    <label>Add Target Video</label>
+                    <div class="dropzone mini" id="dz-target-video">
+                      <span>Drop target video here or click to browse</span>
+                      <input type="file" id="inp-target-video" accept="video/*,.mp4,.mov,.mkv,.avi,.webm" hidden />
+                    </div>
+                  </div>
+                  <div class="field">
+                    <label for="target-video-select">Selected Video</label>
+                    <div class="inline-controls">
+                      <select id="target-video-select"></select>
+                      <button type="button" class="btn btn-sm btn-secondary hidden" id="btn-del-video" title="Remove selected video from session">✕</button>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="inline-bar">
+                  <label>Save to:</label>
+                  <select id="video-output-bucket" class="w-auto">
+                    <option value="test">outputs/tests (Test)</option>
+                    <option value="full">outputs/videos (Final)</option>
+                  </select>
+                  <span class="sep">|</span>
+                  <label>Cut Quick Clip:</label>
+                  <input type="text" id="cut-start" value="00:00:05" class="w-sm" />
+                  <input type="number" id="cut-dur" value="10" min="2" max="60" class="w-xs" />s
+                  <button type="button" class="btn btn-sm btn-secondary" id="btn-cut-clip">Cut Clip</button>
+                </div>
+
+                <div class="divider"></div>
+                <div class="sub-card-head">
+                  <h3 class="section-label">
+                    <span class="title-with-help">Subject Detection &amp; Mapping <button type="button" class="guide-chip" data-guide="dict-video-subjects" title="Open Subject Detection in Help">?</button></span>
+                  </h3>
+                  <div class="inline-controls">
+                    <label class="muted small">Frame #</label>
+                    <input type="number" id="detect-frame-num" value="0" min="0" class="w-sm" />
+                    <button type="button" class="btn btn-sm btn-primary" id="btn-detect-faces">Detect Subjects in Frame</button>
+                  </div>
+                </div>
+                <div class="section-desc compact">
+                  Inspect a frame from your video to choose which person (or multiple people) to swap and assign a Face Source to each. Skip this if only one person appears in the video.
+                </div>
+
+                <div class="detect-area" id="detect-area">
+                  <div class="detect-preview-wrap hidden" id="detect-preview-wrap">
+                    <img id="detect-preview-img" alt="Frame preview" />
+                    <div class="muted small" id="detect-meta"></div>
+                  </div>
+                  <div class="subjects-list" id="subjects-list">
+                    <div class="empty-hint">
+                      Upload a video and click <strong>Detect Subjects in Frame</strong> to map 1 or more people — or leave empty to swap the main face automatically.
+                    </div>
+                  </div>
+                </div>
+
+                <div class="row-2" style="margin-top: 10px;">
+                  <div class="field check-field">
+                    <label><input type="checkbox" id="vid-single-lock" checked /> Single-Subject Lock <span class="muted">(best for 1 person)</span></label>
+                  </div>
+                  <div class="field">
+                    <label>Reference Distance: <strong id="lbl-ref-dist">0.75</strong></label>
+                    <input type="range" id="vid-ref-dist" min="0.3" max="1.0" step="0.05" value="0.75" />
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 3. ACCESSORIES & SWAP SETTINGS -->
+          <div class="card ticket">
+            <div class="ticket-head">
+              <h2>
+                <span class="title-with-help">Accessories &amp; Swap Settings <button type="button" class="guide-chip" data-guide="dict-accessories" title="Open Accessories & Swap Settings in Help">?</button></span>
+              </h2>
+            </div>
+            <div class="ticket-body">
+              <div class="section-desc">
+                Optionally overlay a transparent PNG/WebP accessory (hat, glasses, earrings, necklace, mask) tracked to the head/face, tune swap sharpness and occlusion handling, and name your output before running.
+              </div>
+
+              <div class="row-2">
+                <div class="field">
+                  <label>Accessory Overlay <span class="muted">(optional · PNG/WebP)</span></label>
+                  <div class="slot-box" id="slot-accessories">
+                    <div class="dropzone mini" id="dz-accessories">
+                      <span>Drop transparent PNG/WebP accessory or click to browse</span>
+                      <input type="file" id="inp-accessories" accept="image/png,image/webp,image/*" hidden />
+                    </div>
+                    <div class="slot-preview hidden" id="prev-accessories"></div>
+                  </div>
+                </div>
+                <div class="field">
+                  <label for="fx-acc-type">Placement Anchor</label>
+                  <select id="fx-acc-type"></select>
+                  <div class="check-field" style="margin-top: 8px;">
+                    <label><input type="checkbox" id="fx-acc-occ" checked /> Occlusion Mask <span class="muted">(hands pass in front)</span></label>
+                  </div>
+                </div>
+              </div>
+
+              <div class="row-3">
+                <div class="field">
+                  <label>Scale: <strong id="lbl-acc-scale">1.00</strong></label>
+                  <input type="range" id="fx-acc-scale" min="0.4" max="2.0" step="0.02" value="1.0" />
+                </div>
+                <div class="field">
+                  <label>X-Offset: <strong id="lbl-acc-x">0.00</strong></label>
+                  <input type="range" id="fx-acc-x" min="-0.5" max="0.5" step="0.01" value="0.0" />
+                </div>
+                <div class="field">
+                  <label>Y-Offset: <strong id="lbl-acc-y">0.00</strong></label>
+                  <input type="range" id="fx-acc-y" min="-0.5" max="0.5" step="0.01" value="0.0" />
+                </div>
+              </div>
+
+              <div class="divider"></div>
+              <h3 class="section-label">
+                <span class="title-with-help">Swap Quality &amp; Post-Processing <button type="button" class="guide-chip" data-guide="dict-swap-quality" title="Open Swap Quality & Post-Processing in Help">?</button></span>
+              </h3>
+
+              <div class="row-4">
+                <div class="field">
+                  <label for="swapper-model">Swapper Model</label>
+                  <select id="swapper-model">
+                    <option value="hyperswap_1a_256">hyperswap_1a_256</option>
+                    <option value="hyperswap_1b_256">hyperswap_1b_256</option>
+                    <option value="inswapper_128_fp16">inswapper_128_fp16</option>
+                    <option value="simswap_256">simswap_256</option>
+                    <option value="blendswap_256">blendswap_256</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label for="enhancer-model">Face Enhancer</label>
+                  <select id="enhancer-model">
+                    <option value="gpen_bfr_512">gpen_bfr_512</option>
+                    <option value="codeformer">codeformer</option>
+                    <option value="gfpgan_1.4">gfpgan_1.4</option>
+                    <option value="none">Disabled</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label>Enhancer Blend: <strong id="lbl-enh-blend">55</strong></label>
+                  <input type="range" id="enhancer-blend" min="0" max="100" step="5" value="55" />
+                </div>
+                <div class="field">
+                  <label for="occluder-model">Occluder</label>
+                  <select id="occluder-model">
+                    <option value="xseg_3">xseg_3 (Best)</option>
+                    <option value="xseg_2">xseg_2</option>
+                    <option value="xseg_1">xseg_1</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="row-3">
+                <div class="field check-field">
+                  <label><input type="checkbox" id="chk-restore-expr" checked /> Expression Restorer</label>
+                </div>
+                <div class="field check-field hidden" id="wrap-stabilize">
+                  <label><input type="checkbox" id="chk-stabilize" /> Optical-Flow Deflicker <span class="muted">(slower CPU pass)</span></label>
+                </div>
+                <div class="field hidden" id="wrap-stab-str">
+                  <label>Deflicker Strength: <strong id="lbl-stab-str">0.55</strong></label>
+                  <input type="range" id="stab-strength" min="0.2" max="0.9" step="0.05" value="0.55" />
+                </div>
+              </div>
+
+              <div class="run-bar">
+                <div class="field" style="flex: 1; margin-bottom: 0;">
+                  <label for="output-name">Output Filename <span class="muted">(optional)</span></label>
+                  <input type="text" id="output-name" placeholder="Leave blank to auto-name" />
+                </div>
+                <button type="button" class="btn btn-lg btn-accent" id="btn-run-pipeline">Run Pipeline</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- RIGHT COLUMN: LIVE JOB CONSOLE & LATEST OUTPUT -->
+        <aside class="col-side">
+          <div class="card ticket sticky-panel">
+            <div class="ticket-head">
+              <h2>
+                <span class="title-with-help">Job Runner <button type="button" class="guide-chip" data-guide="dict-job-runner" title="Open Job Runner in Guide / Dictionary">?</button></span>
+              </h2>
+              <span class="badge" id="job-status-badge">IDLE</span>
+            </div>
+            <div class="ticket-body">
+              <div class="section-desc compact">
+                Monitors your active local GPU job in real time, shows live logs, lets you cancel cleanly, and previews the finished file once done.
+              </div>
+              <div class="job-meta">
+                <div id="job-title" class="job-title">Ready to run</div>
+                <div id="job-step" class="muted small">Drop your files on the left to start</div>
+                <div class="progress-track"><div class="progress-fill" id="job-progress"></div></div>
+                <div class="job-actions">
+                  <span class="muted small" id="job-elapsed">0.0s</span>
+                  <button type="button" class="btn btn-sm btn-danger hidden" id="btn-cancel-job">Cancel</button>
+                </div>
+              </div>
+
+              <div id="job-live-preview" class="latest-outputs hidden"></div>
+              <div id="job-latest-outputs" class="latest-outputs"></div>
+
+              <div class="console-wrap">
+                <div class="console-head">Live Output Log</div>
+                <pre id="job-console" class="console-box">Waiting for job...</pre>
+              </div>
+            </div>
+          </div>
+          <div class="studio-doodles" aria-hidden="true">
+            <img class="doodle-arrow" src="/static/assets/sticker-arrow.png?v=2.9" alt="" />
+            <img class="doodle-devil" src="/static/assets/sticker-devil.png?v=2.9" alt="" />
+            <div class="doodle-x-stack">
+              <img class="doodle-x" src="/static/assets/sticker-x.png?v=2.9" alt="" />
+              <img class="doodle-x" src="/static/assets/sticker-x.png?v=2.9" alt="" />
+              <img class="doodle-x" src="/static/assets/sticker-x.png?v=2.9" alt="" />
+            </div>
+          </div>
+        </aside>
+      </div>
+        </div>
+      </div>
+
+      <!-- BAND 2 (DARK #0E1015, MATCHING TOPBAR): CHARACTER FORGE -->
+      <div class="page-band band-dark studio-band-forge" id="studio-band-forge">
+        <div class="forge-watermark" aria-hidden="true">
+          <span class="wm-line wm-1">Generate 3D multi-angle packs and train reusable .dfm character models</span>
+          <span class="wm-line wm-2">multi-angle packs and train reusable .dfm character models</span>
+          <span class="wm-line wm-3">and train reusable .dfm character models</span>
+          <span class="wm-line wm-4">character models</span>
+        </div>
+        <div class="container forge-container">
+          <div class="forge-hero-title">
+            <span class="forge-title-bar">CHARACTER</span>
+            <span class="forge-title-bar forge-title-bar-forge"><span>FORGE</span><span class="forge-dot">.</span></span>
+          </div>
+
+          <div class="card ticket">
+            <div class="ticket-head">
+              <h2>
+                <span class="title-with-help">Character Forge <button type="button" class="guide-chip" data-guide="dict-character-forge" title="Open Character Forge in Help">?</button></span>
+              </h2>
+              <div class="segmented" id="forge-mode-switch">
+                <button type="button" class="seg-btn active" data-forgemode="a">3D Angle Pack</button>
+                <button type="button" class="seg-btn" data-forgemode="c1">Train Character (.dfm)</button>
+                <button type="button" class="seg-btn" data-forgemode="a_c1">Full Pipeline</button>
+              </div>
+            </div>
+            <div class="ticket-body">
+              <div class="section-desc">
+                Build reusable character models saved permanently to <code>outputs/characters/</code>. Feed <strong>photos</strong>, <strong>training video(s)</strong>, or <strong>both combined</strong>. Generate a <strong>3D Angle Pack</strong> to expand limited photos, <strong>Train Character (.dfm)</strong> directly, or run the <strong>Full Pipeline</strong> (Angles → .dfm) in one go.
+              </div>
+
+              <!-- CHARACTER NAME & IMPORT -->
+              <div class="row-2">
+                <div class="field">
+                  <label for="inp-forge-char-name">Character Name <span class="muted">(optional)</span></label>
+                  <input type="text" id="inp-forge-char-name" placeholder="e.g. persona_luna" />
+                </div>
+                <div class="field">
+                  <label>Import .dfm Character</label>
+                  <div class="dropzone mini" id="dz-forge-import-dfm">
+                    <span>Drop a .dfm file here or click to add to Saved Vault</span>
+                    <input type="file" id="inp-forge-import-dfm" accept=".dfm" hidden />
+                  </div>
+                </div>
+              </div>
+
+              <!-- TRAINING VIDEOS -->
+              <div class="forge-box" id="forge-video-panel">
+                <div class="forge-box-head">
+                  <h4>Training Videos <span class="muted small">(optional · works alone or with photos)</span></h4>
+                  <span class="phase-pill">Auto Face Extraction</span>
+                </div>
+                <div class="row-3">
+                  <div class="field" style="grid-column: span 1;">
+                    <label>Video Clips</label>
+                    <div class="dropzone mini" id="dz-forge-videos">
+                      <span>Drop 1 or more training video(s) here or click</span>
+                      <input type="file" id="inp-forge-videos" accept="video/*,.mp4,.mov,.mkv,.avi,.webm" multiple hidden />
+                    </div>
+                  </div>
+                  <div class="field">
+                    <label for="forge-vid-step">Sample Every (sec)</label>
+                    <input type="number" id="forge-vid-step" min="0.1" max="3.0" step="0.05" value="0.35" />
+                  </div>
+                  <div class="field">
+                    <label for="forge-vid-max">Max Extracted Faces</label>
+                    <input type="number" id="forge-vid-max" min="20" max="600" step="10" value="240" />
+                  </div>
+                </div>
+                <div id="forge-videos-list" class="forge-vid-list">
+                  <span class="muted small">No training videos uploaded — using photo batch or angle pack only.</span>
+                </div>
+              </div>
+
+              <div class="forge-box" id="forge-panel-a">
+                <div class="forge-box-head">
+                  <h4>3D Multi-Angle Pack Generator</h4>
+                </div>
+                <div class="row-3">
+                  <div class="field">
+                    <label for="forge-a-source">Source Photo Batch</label>
+                    <select id="forge-a-source"></select>
+                  </div>
+                  <div class="field">
+                    <label for="forge-a-angles">Target 3D Angles</label>
+                    <select id="forge-a-angles">
+                      <option value="36">36 Angles (Fast)</option>
+                      <option value="72" selected>72 Angles (Balanced)</option>
+                      <option value="120">120 Angles (Dense)</option>
+                    </select>
+                  </div>
+                  <div class="field">
+                    <label>Identity Filter: <strong id="lbl-forge-minid">0.45</strong></label>
+                    <input type="range" id="forge-a-minid" min="0.30" max="0.70" step="0.05" value="0.45" />
+                  </div>
+                </div>
+                <div class="row-4">
+                  <div class="field">
+                    <label>Max Yaw: <strong id="lbl-forge-yaw">48</strong>°</label>
+                    <input type="range" id="forge-a-yaw" min="25" max="55" step="1" value="48" />
+                  </div>
+                  <div class="field">
+                    <label>Max Pitch: <strong id="lbl-forge-pitch">20</strong>°</label>
+                    <input type="range" id="forge-a-pitch" min="10" max="26" step="1" value="20" />
+                  </div>
+                  <div class="field check-field">
+                    <label><input type="checkbox" id="forge-a-expr" checked /> Expression &amp; Gaze Variety</label>
+                  </div>
+                  <div class="field check-field">
+                    <label><input type="checkbox" id="forge-a-light" /> Subtle Lighting Variety</label>
+                  </div>
+                </div>
+                <div class="inline-controls" id="forge-a-actions" style="justify-content: flex-end; margin-top: 4px;">
+                  <button type="button" class="btn btn-accent" id="btn-run-forge-a">Generate 3D Angle Pack</button>
+                </div>
+              </div>
+
+              <div class="forge-box hidden" id="forge-panel-c1">
+                <div class="forge-box-head">
+                  <h4>Character Model Trainer (.dfm)</h4>
+                </div>
+                <div class="row-2" id="forge-c1-pretrained-row">
+                  <div class="field">
+                    <label for="forge-c1-pretrained">Pretrained Base Model</label>
+                    <select id="forge-c1-pretrained">
+                      <option value="">None — Train from Scratch</option>
+                    </select>
+                  </div>
+                  <div class="field">
+                    <label>Base Model Notes</label>
+                    <div id="forge-c1-pretrained-info" class="small muted" style="padding: 8px 10px; background: var(--surface-2); border: 1px solid var(--border); border-radius: 6px;">
+                      Pick <strong>AMP_256_WF</strong> for reusable characters across many videos, or <strong>SAEHD_256_WF_LIAE_UDT</strong> for maximum 1-to-1 detail.
+                    </div>
+                  </div>
+                </div>
+                <div class="row-4">
+                  <div class="field" id="forge-c1-source-wrap">
+                    <label for="forge-c1-source">Training Dataset</label>
+                    <select id="forge-c1-source"></select>
+                  </div>
+                  <div class="field">
+                    <label for="forge-c1-res">Resolution</label>
+                    <select id="forge-c1-res">
+                      <option value="224" selected>224 × 224 (Faster)</option>
+                      <option value="256">256 × 256 (Sharper)</option>
+                      <option value="320">320 × 320 (Ultra)</option>
+                    </select>
+                  </div>
+                  <div class="field">
+                    <label for="forge-c1-iters">Target Iterations</label>
+                    <select id="forge-c1-iters">
+                      <option value="5000">5,000 (Quick Test)</option>
+                      <option value="15000">15,000 (Pretrained Recommended)</option>
+                      <option value="20000" selected>20,000 (Balanced)</option>
+                      <option value="50000">50,000 (High Detail)</option>
+                      <option value="100000">100,000 (Maximum)</option>
+                    </select>
+                  </div>
+                  <div class="field">
+                    <label for="forge-c1-bs">Batch Size</label>
+                    <select id="forge-c1-bs">
+                      <option value="4">4 (Low VRAM)</option>
+                      <option value="6">6 (Balanced · 16 GB AMP)</option>
+                      <option value="8" selected>8 (Recommended)</option>
+                      <option value="12">12 (Fast)</option>
+                      <option value="16">16 (High VRAM)</option>
+                    </select>
+                  </div>
+                </div>
+                <div class="inline-controls" style="justify-content: space-between; flex-wrap: wrap; gap: 10px; margin-top: 4px;">
+                  <div class="inline-controls" style="gap: 16px;">
+                    <div class="field check-field" style="margin-bottom: 0;">
+                      <label><input type="checkbox" id="forge-c1-twostage" checked /> 2-Stage Training (Warp → Polish)</label>
+                    </div>
+                    <div class="field check-field" style="margin-bottom: 0;">
+                      <label><input type="checkbox" id="forge-c1-resume" checked /> Resume from checkpoint if found</label>
+                    </div>
+                  </div>
+                  <button type="button" class="btn btn-accent" id="btn-run-forge-c1">Train Character (.dfm)</button>
+                </div>
+                <div class="forge-dst-bar" id="forge-generic-dst-row">
+                  <div class="small muted">
+                    Generic Target Face Bank: <strong id="lbl-generic-dst-count">0</strong> face(s)
+                    <span class="muted"> · Optional: extract faces from diverse videos so trained .dfm models generalize better onto unseen faces.</span>
+                  </div>
+                  <div class="inline-controls">
+                    <button type="button" class="btn btn-sm btn-secondary" id="btn-extract-dst">+ Extract Faces from Video</button>
+                    <input type="file" id="inp-extract-dst-video" accept="video/*,.mp4,.mov,.mkv,.avi,.webm" hidden />
+                  </div>
+                </div>
+              </div>
+
+              <div class="divider"></div>
+              <div class="sub-card-head">
+                <h3 class="section-label">Saved Characters, Angle Packs &amp; Checkpoints</h3>
+                <button type="button" class="btn btn-sm btn-secondary" id="btn-refresh-vault">Refresh Vault</button>
+              </div>
+              <div id="forge-vault-list" class="vault-mini-grid">
+                <div class="muted small">No saved characters, angle packs, or checkpoints yet.</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 2: OUTPUTS GALLERY ==================== -->
+    <section class="tab-panel" id="tab-outputs">
+      <div class="page-band band-light">
+        <div class="bg-lines" aria-hidden="true">
+          <span class="bg-line"></span>
+          <span class="bg-line"></span>
+          <span class="bg-line"></span>
+          <span class="bg-line"></span>
+          <span class="bg-line"></span>
+        </div>
+        <div class="container">
+          <div class="card ticket">
+            <div class="ticket-head">
+              <h2>Outputs Gallery (<code id="outputs-dir-label" class="title-code">D:\Deepreals\outputs</code>)</h2>
+              <div class="inline-controls">
+                <select id="outputs-filter" class="w-auto">
+                  <option value="all">All Outputs</option>
+                  <option value="video">Videos Only</option>
+                  <option value="image">Images Only</option>
+                  <option value="characters">Characters (.dfm)</option>
+                  <option value="angle_packs">3D Angle Packs</option>
+                </select>
+                <button type="button" class="btn btn-sm btn-secondary" id="btn-refresh-outputs">Refresh</button>
+              </div>
+            </div>
+            <div class="ticket-body">
+              <div class="section-desc">
+                All finished videos, images, reusable <strong>.dfm Characters</strong>, and saved <strong>3D Angle Packs</strong> are organized permanently here. Preview, load a character straight into Studio, run standalone Deflicker on a video, or delete items anytime.
+              </div>
+              <div id="outputs-grid"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 3: GUIDE / DICTIONARY ==================== -->
+    <section class="tab-panel" id="tab-guide">
+      <div class="page-band band-light">
+        <div class="bg-lines" aria-hidden="true">
+          <span class="bg-line"></span>
+          <span class="bg-line"></span>
+          <span class="bg-line"></span>
+          <span class="bg-line"></span>
+          <span class="bg-line"></span>
+        </div>
+        <div class="container">
+      <div class="card ticket">
+        <div class="ticket-head">
+          <h2>Documentation &amp; Tool Reference</h2>
+        </div>
+        <div class="ticket-body">
+          <div class="section-desc">
+            Complete offline technical documentation for every engine, neural model, mathematical method, library, storage folder, and control in <strong>R - STUDIO</strong>. Click any <strong>?</strong> pill on the <strong>Studio</strong> or <strong>Settings</strong> page to jump directly to its section here.
+          </div>
+          <div class="dict-jumpbar">
+            <button type="button" class="jump-pill" data-jump="dict-architecture">0. System Architecture &amp; Engines</button>
+            <button type="button" class="jump-pill" data-jump="dict-face-sources">1. Face Source &amp; Angle Curation</button>
+            <button type="button" class="jump-pill" data-jump="dict-image-studio">2. Image Editing (ComfyUI + Qwen)</button>
+            <button type="button" class="jump-pill" data-jump="dict-video-subjects">3. Video &amp; Subject Mapping</button>
+            <button type="button" class="jump-pill" data-jump="dict-accessories">4. Accessory Overlay</button>
+            <button type="button" class="jump-pill" data-jump="dict-swap-quality">5. Swap Quality &amp; Deflicker</button>
+            <button type="button" class="jump-pill" data-jump="dict-job-runner">6. Job Runner &amp; Offline Privacy</button>
+            <button type="button" class="jump-pill" data-jump="dict-settings">7. Settings, Hardware &amp; Portability</button>
+            <button type="button" class="jump-pill" data-jump="dict-character-forge">8. Character Forge (.dfm &amp; 3D Angles)</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- SECTION 0: SYSTEM ARCHITECTURE & ENGINES -->
+      <article class="card ticket dict-section" id="dict-architecture">
+        <div class="ticket-head">
+          <h2>0. System Architecture, Engines &amp; Core Tech Stack</h2>
+        </div>
+        <div class="ticket-body">
+          <p class="dict-summary">
+            R - STUDIO is a 100% local, offline creative media suite organized into five isolated engine directories under <code>D:\Deepreals\</code>. Each engine runs inside its own Python 3.13 virtual environment (<code>.venv</code>) so GPU dependencies never conflict, while sharing CUDA 12.8/13.0 acceleration across PyTorch and ONNX Runtime.
+          </p>
+          <div class="source-links">
+            <span class="muted small">Core Runtimes &amp; Libraries:</span>
+            <a href="https://pytorch.org/" target="_blank" rel="noopener noreferrer">PyTorch (CUDA 12.8 / BF16)</a>
+            <a href="https://onnxruntime.ai/" target="_blank" rel="noopener noreferrer">ONNX Runtime (CUDA)</a>
+            <a href="https://onnx.ai/" target="_blank" rel="noopener noreferrer">ONNX (Model Interchange)</a>
+            <a href="https://opencv.org/" target="_blank" rel="noopener noreferrer">OpenCV</a>
+            <a href="https://scipy.org/" target="_blank" rel="noopener noreferrer">SciPy (3D Euler Rotations)</a>
+            <a href="https://ffmpeg.org/" target="_blank" rel="noopener noreferrer">FFmpeg (Portable Binary)</a>
+          </div>
+          <h3 class="dict-subhead">Local Engines &amp; Folders</h3>
+          <div class="term-grid">
+            <div class="term-card">
+              <h4>Face Swap &amp; Deflicker Engine (<code>facefusion_tool\</code>)</h4>
+              <p>Runs headless <strong>FaceFusion</strong> for photo-based swaps (<code>hyperswap</code>, <code>inswapper</code>, <code>simswap</code>, <code>blendswap</code>) and trained character swaps (<code>deep_swapper</code> for <code>.dfm</code>), plus <code>pipeline\prepare_sources.py</code> (source curation + LivePortrait synthesis) and <code>pipeline\stabilize_video.py</code> (OpenCV DIS optical-flow deflicker).</p>
+            </div>
+            <div class="term-card">
+              <h4>Image Edit Engine (<code>comfyui_image_studio\</code>)</h4>
+              <p>Runs a local headless <strong>ComfyUI</strong> server with <strong>Qwen-Image-Edit-2511 (<code>Q4_K_M</code> GGUF)</strong>, <strong>Qwen-2.5-VL-7B</strong> vision-language encoder, and <strong>4-Step Lightning LoRA</strong> for visual reference-driven clothes, pose, hair, and style editing.</p>
+            </div>
+            <div class="term-card">
+              <h4>Accessory Overlay Engine (<code>video_fx_tool\</code>)</h4>
+              <p>Custom GPU ONNX tracker (<code>fx\engine.py</code>) using <code>yoloface_8n</code>, <code>2dfan4</code> (68 landmarks), <code>xseg_3</code> occlusion masks, and <code>bisenet_resnet_34</code> parsing to attach transparent PNG/WebP accessories to 8 anatomical anchors with 3D yaw warp, ambient lighting match, and contact shadows.</p>
+            </div>
+            <div class="term-card">
+              <h4>Studio Web Server &amp; UI (<code>studio_app\</code>)</h4>
+              <p><strong>FastAPI + Uvicorn</strong> backend on <code>127.0.0.1:7870</code> managing ephemeral <code>.session\</code> uploads, persistent <code>settings.json</code>, real-time job logs/previews, Windows folder picker, and <code>detect_frame_faces.py</code> subject detection. All UI fonts (<strong>Amatic SC</strong>, <strong>League Gothic</strong>, <strong>Space Grotesk</strong>, <strong>JetBrains Mono</strong>) are bundled offline as local <code>.woff2</code>.</p>
+            </div>
+            <div class="term-card">
+              <h4>Character Forge Engine (<code>character_forge_tool\</code>)</h4>
+              <p>Offline 3D angle synthesizer &amp; native PyTorch <code>bf16</code> <code>.dfm</code> trainer sharing GPU libraries via <code>deepreals_shared_gpu.pth</code>. Includes LivePortrait 3D canonical volume rendering (<code>angle_engine.py</code>), smart video face extraction (<code>video_extractor.py</code>), exact DeepFaceLab <code>AMP</code> &amp; <code>SAEHD LIAE-UDT</code> pretrained loaders (<code>dfl_pretrained.py</code>), and 2-stage ONNX <code>.dfm</code> training/export (<code>dfm_trainer.py</code>).</p>
+            </div>
+            <div class="term-card">
+              <h4>Permanent Outputs vs. Temporary Session</h4>
+              <p>Finished media is organized permanently inside <code>outputs\</code> (<code>images\</code>, <code>videos\</code>, <code>tests\</code>, <code>characters\</code>, <code>angle_packs\</code>, <code>checkpoints\</code>). Uploaded session inputs live in <code>studio_app\.session\</code> and wipe automatically on startup/exit. Personal storage (<code>data_racks\</code>) is hard-blocked (<code>HTTP 403</code>) across all Studio routes.</p>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- SECTION 1: FACE SOURCES -->
+      <article class="card ticket dict-section" id="dict-face-sources">
+        <div class="ticket-head">
+          <h2>Face Source Photos &amp; Angle Curation (FaceFusion + LivePortrait)</h2>
+</div>
+        <div class="ticket-body">
+          <p class="dict-summary">
+            The Face Swap Engine (<code>facefusion_tool</code>) extracts a 512-dimensional facial identity embedding from your uploaded photos using <strong>ArcFace</strong> and averages them together. Providing multiple sharp photos from slightly different head angles produces a stronger, less-flickery swap than a single photo or blurry screenshots.
+          </p>
+          <div class="source-links">
+            <span class="muted small">Sources:</span>
+            <a href="https://github.com/facefusion/facefusion" target="_blank" rel="noopener noreferrer">FaceFusion (GitHub)</a>
+            <a href="https://github.com/KwaiVGI/LivePortrait" target="_blank" rel="noopener noreferrer">LivePortrait (GitHub)</a>
+            <a href="https://github.com/deepinsight/insightface" target="_blank" rel="noopener noreferrer">InsightFace / ArcFace (GitHub)</a>
+          </div>
+          <h3 class="dict-subhead">Parameters &amp; Controls</h3>
+          <div class="term-grid">
+            <div class="term-card" id="term-face-batch">
+              <h4>Face Batch &amp; <code>+ Add Batch</code></h4>
+              <p>A temporary folder holding one person's reference photos for the current session. Click <strong>+ Add Batch</strong> to create extra batches (e.g. <code>Subject_2</code>) when swapping two or more people in the same video.</p>
+            </div>
+            <div class="term-card" id="term-prepare-angles">
+              <h4>Curate &amp; Add Angles</h4>
+              <p>Automatically drops tiny (<code>&lt;300px</code>) or blurry screenshots that add noise, keeps the sharpest photos, and uses local <strong>LivePortrait</strong> to generate 6 synthetic head poses (left/right yaw, up/down pitch) so side-profile frames stay locked.</p>
+            </div>
+            <div class="term-card" id="term-temp-session">
+              <h4>Temporary Session Storage</h4>
+              <p>Every file you upload in the Studio UI is stored only inside <code>studio_app\.session\</code> and wiped automatically on startup, shutdown, or when you click <strong>Clear Session</strong>. Only finished renders in <code>D:\Deepreals\outputs\</code> are kept permanently.</p>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- SECTION 2: STILL-IMAGE EDITING -->
+      <article class="card ticket dict-section" id="dict-image-studio">
+        <div class="ticket-head">
+          <h2>Image Editing: Clothes, Pose &amp; Hair (ComfyUI + Qwen-Image-Edit-2511)</h2>
+</div>
+        <div class="ticket-body">
+          <p class="dict-summary">
+            The Image Edit Engine (<code>comfyui_image_studio</code>) runs <strong>ComfyUI</strong> locally and completely offline with the quantized <strong>Qwen-Image-Edit-2511 (<code>Q4_K_M</code> GGUF)</strong> multimodal diffusion model and its <strong>4-Step Lightning LoRA</strong>. It edits outfits, body poses, hairstyles (1–4 reference photos), or visual style references from your uploaded photos, and optionally chains straight into FaceFusion to lock facial likeness.
+          </p>
+          <div class="source-links">
+            <span class="muted small">Sources:</span>
+            <a href="https://github.com/comfyanonymous/ComfyUI" target="_blank" rel="noopener noreferrer">ComfyUI (GitHub)</a>
+            <a href="https://github.com/city96/ComfyUI-GGUF" target="_blank" rel="noopener noreferrer">ComfyUI-GGUF (GitHub)</a>
+            <a href="https://huggingface.co/Qwen/Qwen-Image-Edit-2511" target="_blank" rel="noopener noreferrer">Qwen-Image-Edit-2511 (Hugging Face)</a>
+            <a href="https://huggingface.co/unsloth/Qwen-Image-Edit-2511-GGUF" target="_blank" rel="noopener noreferrer">GGUF Quantization (Unsloth)</a>
+            <a href="https://huggingface.co/lightx2v/Qwen-Image-Edit-2511-Lightning" target="_blank" rel="noopener noreferrer">4-Step Lightning LoRA (LightX2V)</a>
+          </div>
+          <h3 class="dict-subhead">Parameters &amp; Controls</h3>
+          <div class="term-grid">
+            <div class="term-card" id="term-clothes">
+              <h4>Clothes (Optional)</h4>
+              <p>Upload a photo of an outfit or a person wearing the outfit you want. Transfers that clothing onto the target person while keeping the scene lighting and background consistent.</p>
+            </div>
+            <div class="term-card" id="term-pose">
+              <h4>Pose (Optional)</h4>
+              <p>Upload a photo showing the body/head posture you want. Repositions the target subject to match that pose. You can combine both <strong>Clothes</strong> and <strong>Pose</strong> in a single run.</p>
+            </div>
+            <div class="term-card" id="term-hair-ref">
+              <h4>Hair Reference(s) (Optional · 1–4 Photos)</h4>
+              <p>Upload 1 or multiple photos of a hairstyle (either isolated hair or a person wearing the hair you want). Transfers the hair shape, length, bangs, texture, volume, and color onto the target person while ignoring the reference person's face. Uploading 2–4 angles automatically builds a multi-view reference sheet for better accuracy.</p>
+            </div>
+            <div class="term-card" id="term-extra-ref">
+              <h4>Extra Reference (Optional)</h4>
+              <p>Optional secondary visual reference (such as an accessory, prop, or aesthetic photo) blended into the edit when Clothes or Pose is not occupying both reference slots.</p>
+            </div>
+            <div class="term-card" id="term-img-scale">
+              <h4>Output Scale (512–1280 px)</h4>
+              <p>Controls the resolution of the generated edit. <code>1024 px</code> is the native sweet spot for Qwen-Image-Edit — crisp detail with fast generation. Lower is faster; higher adds fine texture at slightly longer render time.</p>
+            </div>
+            <div class="term-card" id="term-fast-lora">
+              <h4>4-Step Fast LoRA</h4>
+              <p><strong>Checked:</strong> uses the distilled Lightning LoRA for fast 4-step generation. <strong>Unchecked:</strong> runs the full 20-step base diffusion model (slower, sometimes smoother lighting and finer fabric folds).</p>
+            </div>
+            <div class="term-card" id="term-final-swap">
+              <h4>Apply Final Face Swap</h4>
+              <p>Because generative image edits can subtly drift facial identity, keeping this checked automatically sends the edited image through FaceFusion so the final face matches your Face Source accurately.</p>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- SECTION 3: VIDEO & MULTI-SUBJECT -->
+      <article class="card ticket dict-section" id="dict-video-subjects">
+        <div class="ticket-head">
+          <h2>Video Mode, Clip Cutting &amp; Subject Mapping (FaceFusion + YOLOFace + FFmpeg)</h2>
+</div>
+        <div class="ticket-body">
+          <p class="dict-summary">
+            Video mode uses portable <strong>FFmpeg</strong> for clip slicing/encoding and <strong>YOLOFace (<code>yoloface_8n.onnx</code>)</strong> to detect every person in a chosen reference frame (ordered largest-to-smallest, matching FaceFusion's internal index). When multiple people are selected, Studio automatically runs one clean swap pass per person before applying accessories and deflickering.
+          </p>
+          <div class="source-links">
+            <span class="muted small">Sources:</span>
+            <a href="https://ffmpeg.org/" target="_blank" rel="noopener noreferrer">FFmpeg (Official)</a>
+            <a href="https://github.com/facefusion/facefusion-assets" target="_blank" rel="noopener noreferrer">FaceFusion ONNX Models (GitHub)</a>
+          </div>
+          <h3 class="dict-subhead">Parameters &amp; Controls</h3>
+          <div class="term-grid">
+            <div class="term-card" id="term-video-bucket">
+              <h4>Save to (<code>outputs/tests</code> vs <code>outputs/videos</code>)</h4>
+              <p>Chooses which folder under <code>D:\Deepreals\outputs\</code> stores your finished video so quick 10-second experiments stay separate from full finished renders.</p>
+            </div>
+            <div class="term-card" id="term-cut-clip">
+              <h4>Cut Quick Clip (Start &amp; Duration)</h4>
+              <p>Uses FFmpeg frame-accurate encoding to slice a short segment (e.g. <code>10s</code> starting at <code>00:00:05</code>) from your uploaded video into the current session so you can test settings quickly.</p>
+            </div>
+            <div class="term-card" id="term-detect-subjects">
+              <h4>Frame # &amp; Detect Subjects in Frame</h4>
+              <p>Reads the chosen frame number (or auto-jumps to the first visible face if Frame 0 is dark), draws numbered boxes (<code>#0</code>, <code>#1</code>, ...) around every detected face, and lets you assign a Face Source to each person.</p>
+            </div>
+            <div class="term-card" id="term-single-lock">
+              <h4>Single-Subject Lock</h4>
+              <p>Always swaps the primary detected face in every frame without strict reference similarity checks. Best when <strong>only 1 person</strong> appears in the video and turns quickly; leave <strong>unchecked</strong> when multiple people appear.</p>
+            </div>
+            <div class="term-card" id="term-ref-distance">
+              <h4>Reference Distance (0.30–1.00)</h4>
+              <p>Controls how strictly FaceFusion matches the tracked subject against the reference frame in multi-person mode. Lower (<code>0.45–0.60</code>) avoids jumping onto other people; higher (<code>0.75–0.85</code>) keeps lock across extreme side angles and motion blur.</p>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- SECTION 4: ACCESSORY OVERLAY -->
+      <article class="card ticket dict-section" id="dict-accessories">
+        <div class="ticket-head">
+          <h2>Multi-Anchor Accessory Overlay (GPU ONNX Engine)</h2>
+</div>
+        <div class="ticket-body">
+          <p class="dict-summary">
+            The Accessory Overlay Engine (<code>video_fx_tool</code>) places any transparent PNG or WebP accessory onto videos or still images on your GPU using <strong>ONNX Runtime</strong>. It detects 68 facial landmarks (<code>2dfan4.onnx</code>), applies velocity-adaptive smoothing to eliminate jitter, matches ambient lighting, adds a soft contact shadow, and masks hands/objects passing in front with <code>xseg_3.onnx</code>.
+          </p>
+          <div class="source-links">
+            <span class="muted small">Sources:</span>
+            <a href="https://github.com/microsoft/onnxruntime" target="_blank" rel="noopener noreferrer">ONNX Runtime (GitHub)</a>
+            <a href="https://github.com/1adrianb/face-alignment" target="_blank" rel="noopener noreferrer">2DFAN-4 Landmark Alignment (GitHub)</a>
+            <a href="https://github.com/iperov/DeepFaceLab" target="_blank" rel="noopener noreferrer">XSeg Occlusion Mask (DeepFaceLab)</a>
+            <a href="https://opencv.org/" target="_blank" rel="noopener noreferrer">OpenCV (Official)</a>
+          </div>
+          <h3 class="dict-subhead">Parameters &amp; Controls</h3>
+          <div class="term-grid">
+            <div class="term-card" id="term-acc-png">
+              <h4>Accessory Overlay</h4>
+              <p>Upload any transparent PNG or WebP (hat, glasses, sunglasses, earring, necklace, face mask, forehead gem). Empty transparent borders are cropped automatically while preserving the image's exact aspect ratio.</p>
+            </div>
+            <div class="term-card" id="term-acc-anchor">
+              <h4>Placement Anchor (8 Slots)</h4>
+              <p>Chooses which anatomical landmarks drive position, rotation, and scale: <strong>Eyes</strong> (glasses, with 3D yaw perspective), <strong>Head</strong> (hat/cap/crown above hairline), <strong>Both Ears</strong> (auto-mirrored earring pair with yaw fade), <strong>Left/Right Ear</strong>, <strong>Neck</strong> (necklace/choker/scarf), <strong>Lower Face</strong> (mask/mustache), or <strong>Forehead</strong> (gem/sticker).</p>
+            </div>
+            <div class="term-card" id="term-acc-scale">
+              <h4>Scale (0.40–2.00)</h4>
+              <p>Resizes the accessory relative to the detected head/face proportions. <code>1.00</code> is the default anatomical size; lower makes it smaller, higher makes it larger.</p>
+            </div>
+            <div class="term-card" id="term-acc-x">
+              <h4>X-Offset (-0.50 to +0.50)</h4>
+              <p>Nudges the accessory <strong>left or right</strong> along the head's horizontal axis (measured in eye-distance units). Negative shifts left; positive shifts right. For <strong>Both Ears</strong>, it shifts both earrings symmetrically inward or outward.</p>
+            </div>
+            <div class="term-card" id="term-acc-y">
+              <h4>Y-Offset (-0.50 to +0.50)</h4>
+              <p>Nudges the accessory <strong>up or down</strong> along the head's vertical axis. Negative moves it <strong>higher</strong> (e.g. lift a hat higher on the head or raise glasses up the nose bridge); positive moves it <strong>lower</strong> (toward the chin).</p>
+            </div>
+            <div class="term-card" id="term-acc-occ">
+              <h4>Occlusion Mask &amp; Accessory Smooth (0.00–0.95)</h4>
+              <p>Runs <code>xseg_3</code> on every frame so hands, hair, cups, or objects crossing in front of the face naturally cover the accessory. <strong>Accessory Smooth</strong> (configurable in <strong>Settings</strong>, default <code>0.65</code>) tunes velocity-adaptive landmark smoothing to eliminate jitter during steady shots while keeping lock during quick head turns.</p>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- SECTION 5: FACE SWAP, ENHANCER, OCCLUDER & DEFLICKER -->
+      <article class="card ticket dict-section" id="dict-swap-quality">
+        <div class="ticket-head">
+          <h2>Swap Quality, Enhancers, Occluders &amp; Optical-Flow Deflicker</h2>
+</div>
+        <div class="ticket-body">
+          <p class="dict-summary">
+            Controls the core quality pipeline inside <code>facefusion_tool</code>: swapping the face identity, restoring natural expressions with <strong>LivePortrait</strong>, sharpening details with a neural <strong>Face Enhancer</strong>, protecting foreground objects with an <strong>Occluder</strong>, and optionally smoothing video shimmer with <strong>OpenCV DIS Optical-Flow Deflicker</strong>.
+          </p>
+          <div class="source-links">
+            <span class="muted small">Sources:</span>
+            <a href="https://github.com/facefusion/facefusion" target="_blank" rel="noopener noreferrer">FaceFusion (GitHub)</a>
+            <a href="https://github.com/yangxy/GPEN" target="_blank" rel="noopener noreferrer">GPEN Enhancer (GitHub)</a>
+            <a href="https://github.com/sczhou/CodeFormer" target="_blank" rel="noopener noreferrer">CodeFormer (GitHub)</a>
+            <a href="https://github.com/TencentARC/GFPGAN" target="_blank" rel="noopener noreferrer">GFPGAN (GitHub)</a>
+            <a href="https://docs.opencv.org/4.x/de/d4f/classcv_1_1DISOpticalFlow.html" target="_blank" rel="noopener noreferrer">OpenCV DIS Optical Flow (Docs)</a>
+          </div>
+          <h3 class="dict-subhead">Parameters &amp; Controls</h3>
+          <div class="term-grid">
+            <div class="term-card" id="term-swapper">
+              <h4>Swapper Model</h4>
+              <p>The neural network that transfers facial identity onto the target: <code>hyperswap_1a_256</code> / <code>1b_256</code> give the sharpest 256px detail &amp; skin lighting (recommended); <code>inswapper_128_fp16</code> is a classic fast 128px model; <code>simswap_256</code> and <code>blendswap_256</code> offer softer blending alternatives.</p>
+            </div>
+            <div class="term-card" id="term-enhancer">
+              <h4>Face Enhancer</h4>
+              <p>Post-swap restoration network that sharpens eyes, eyelashes, lips, and skin pores: <code>gpen_bfr_512</code> is crisp and natural (default); <code>codeformer</code> excels on blurry/low-res footage; <code>gfpgan_1.4</code> is fast; <code>Disabled</code> keeps raw swapper grain.</p>
+            </div>
+            <div class="term-card" id="term-enh-blend">
+              <h4>Enhancer Blend (0–100)</h4>
+              <p>Controls how strongly the sharpened Face Enhancer mixes over the raw swapped face. <code>50–65</code> looks natural; <code>90–100</code> can look overly smooth or "waxy"; <code>0</code> effectively turns sharpening off.</p>
+            </div>
+            <div class="term-card" id="term-occluder">
+              <h4>Occluder (<code>xseg_3</code> / <code>xseg_2</code> / <code>xseg_1</code>)</h4>
+              <p>Masks out objects passing in front of the face (hands, fingers, microphones, hair strands) so the face swap stays behind them. <code>xseg_3</code> is the most accurate; try <code>xseg_2</code> or <code>xseg_1</code> if a tricky shadow causes brief face cutouts.</p>
+            </div>
+            <div class="term-card" id="term-expr">
+              <h4>Expression Restorer &amp; Expression Factor (0–100)</h4>
+              <p>Uses local <code>live_portrait</code> to transfer natural micro-expressions (blinks, eye gaze, lip movement, brow raises) from the original target face back onto the swapped face. Adjust <strong>Expression Factor</strong> (default <code>80</code>) in <strong>Settings</strong> to control how strongly target expressions override the swapper.</p>
+            </div>
+            <div class="term-card" id="term-deflicker">
+              <h4>Optical-Flow Deflicker (Video · Bidirectional DIS Flow)</h4>
+              <p>Optional post-swap CPU temporal stabilizer (<code>pipeline\stabilize_video.py</code>) using <strong>OpenCV DIS Optical Flow</strong> with forward–backward consistency gating and color-difference rejection. Blends neighboring warped frames across <strong>Deflicker Frame Radius</strong> (<code>±1</code> to <code>±4</code> frames, set in <strong>Settings</strong>) to smooth shimmer without ghosting during fast motion.</p>
+            </div>
+            <div class="term-card" id="term-deflicker-str">
+              <h4>Deflicker Strength (0.20–0.90)</h4>
+              <p>How strongly neighboring warped frames are blended to stabilize flicker. <code>0.50–0.60</code> is the balanced sweet spot; higher (<code>0.70–0.85</code>) reduces heavy shimmer more aggressively; lower keeps slightly sharper per-frame grain.</p>
+            </div>
+            <div class="term-card" id="term-output-name">
+              <h4>Output Filename (Optional)</h4>
+              <p>Custom filename (without extension) for your finished render in <code>D:\Deepreals\outputs\</code>. Leave empty to auto-name with a timestamp. Duplicate names automatically append <code>_2</code>, <code>_3</code> so older renders are never overwritten.</p>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- SECTION 6: JOB RUNNER & PRIVACY -->
+      <article class="card ticket dict-section" id="dict-job-runner">
+        <div class="ticket-head">
+          <h2>Job Runner, Local Server &amp; Offline Privacy (FastAPI + Uvicorn)</h2>
+</div>
+        <div class="ticket-body">
+          <p class="dict-summary">
+            R - STUDIO (<code>studio_app</code>) runs as a lightweight local web server strictly on <code>127.0.0.1:7870</code> with zero external CDNs, zero telemetry, and isolated Python virtual environments per engine. Cancelling a job terminates the entire Windows subprocess tree cleanly so no background GPU/FFmpeg task lingers.
+          </p>
+          <div class="source-links">
+            <span class="muted small">Sources:</span>
+            <a href="https://github.com/fastapi/fastapi" target="_blank" rel="noopener noreferrer">FastAPI (GitHub)</a>
+            <a href="https://github.com/encode/uvicorn" target="_blank" rel="noopener noreferrer">Uvicorn (GitHub)</a>
+          </div>
+        </div>
+      </article>
+
+      <!-- SECTION 7: SETTINGS & STORAGE PATHS -->
+      <article class="card ticket dict-section" id="dict-settings">
+        <div class="ticket-head">
+          <h2>Settings, Custom Storage Paths &amp; Default Presets</h2>
+</div>
+        <div class="ticket-body">
+          <p class="dict-summary">
+            All custom paths and preferred Studio defaults are saved locally in <code>studio_app\settings.json</code>. You can point Outputs or Temporary folders to any drive on your PC using the native Windows <strong>Browse...</strong> button, and changes apply immediately without editing code.
+          </p>
+          <h3 class="dict-subhead">Parameters &amp; Controls</h3>
+          <div class="term-grid">
+            <div class="term-card" id="term-set-outputs">
+              <h4>Outputs Folder</h4>
+              <p>Where permanent finished renders are saved (automatically organized into <code>images\</code>, <code>videos\</code>, and <code>tests\</code> subfolders). Move this to any drive with plenty of free space.</p>
+            </div>
+            <div class="term-card" id="term-set-session">
+              <h4>Temporary Session &amp; Work Folders</h4>
+              <p>Where uploaded session inputs (<code>.session</code>) and intermediate pipeline work files (<code>.temp</code>) are placed while running. Auto-wiped on startup and exit when <strong>Auto-clear session</strong> is enabled.</p>
+            </div>
+            <div class="term-card" id="term-set-tools">
+              <h4>Local Engine Paths</h4>
+              <p>Locations of your isolated local engines (<code>facefusion_tool</code>, <code>comfyui_image_studio</code>, <code>video_fx_tool</code>, <code>character_forge_tool</code>). Cyan <strong>OK</strong> badges confirm each engine's Python environment and script are ready.</p>
+            </div>
+            <div class="term-card" id="term-set-defaults">
+              <h4>Default Studio &amp; Character Forge Presets</h4>
+              <p>Preferred Swapper, Face Enhancer, Enhancer Blend, Occluder, Expression Factor, Accessory Smooth, Deflicker Strength &amp; Frame Radius, Image Scale, Character Morph, and default Character Forge training parameters (iterations, batch size, 2-Stage mode) that pre-fill Studio on launch.</p>
+            </div>
+            <div class="term-card" id="term-set-hardware">
+              <h4>GPU Execution Threads &amp; VRAM Strategy (Multi-PC Portability)</h4>
+              <p><strong>GPU Execution Threads</strong> (<code>1–8</code>) and <strong>VRAM Memory Strategy</strong> (<code>tolerant</code> / <code>moderate</code> / <code>strict</code>) sync straight into <code>facefusion_tool\config.json</code> when saved. More threads increase speed without reducing quality as long as VRAM isn't exceeded: use <strong>4 threads + tolerant</strong> on 12–16 GB GPUs, or <strong>2 threads + moderate</strong> on 6–8 GB laptops.</p>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- SECTION 8: CHARACTER FORGE -->
+      <article class="card ticket dict-section" id="dict-character-forge">
+        <div class="ticket-head">
+          <h2>Character Forge: 3D Angle Packs &amp; Reusable .dfm Models</h2>
+        </div>
+        <div class="ticket-body">
+          <p class="dict-summary">
+            Character Forge (<code>character_forge_tool</code>) builds permanent, reusable character models stored in <code>outputs\characters\</code> and <code>outputs\angle_packs\</code>. It combines <strong>LivePortrait 3D canonical feature volumes</strong> for multi-angle synthesis, <strong>YOLOFace + 2DFAN-4 + ArcFace + XSeg-3</strong> for automated video face extraction and alignment (<code>dfl_whole_face</code>), and a native <strong>PyTorch <code>bf16</code> trainer</strong> supporting both from-scratch <code>UniversalAMPNet</code> and exact <strong>DeepFaceLab pretrained models</strong> (<code>AMP 256 WF</code> &amp; <code>SAEHD 256 WF LIAE-UDT</code>), exporting standard ONNX <code>.dfm</code> models for FaceFusion's <code>deep_swapper</code>.
+          </p>
+          <div class="source-links">
+            <span class="muted small">Sources &amp; Methods:</span>
+            <a href="https://github.com/KwaiVGI/LivePortrait" target="_blank" rel="noopener noreferrer">LivePortrait 3D Volumes (GitHub)</a>
+            <a href="https://github.com/iperov/DeepFaceLab" target="_blank" rel="noopener noreferrer">DeepFaceLab AMP &amp; SAEHD LIAE-UDT (GitHub)</a>
+            <a href="https://github.com/iperov/DeepFaceLive" target="_blank" rel="noopener noreferrer">DeepFaceLive .dfm Format (GitHub)</a>
+            <a href="https://huggingface.co/datasets/dimanchkek/Deepfacelive-DFM-Models" target="_blank" rel="noopener noreferrer">Community Pretrained Weights (Hugging Face)</a>
+          </div>
+          <h3 class="dict-subhead">Parameters, Methods &amp; Workflows</h3>
+          <div class="term-grid">
+            <div class="term-card" id="term-dfm-template">
+              <h4>Saved Character (<code>.dfm</code>) vs. Checkpoint (<code>checkpoint.pt</code>)</h4>
+              <p>A <strong>Checkpoint</strong> (<code>outputs\checkpoints\&lt;name&gt;\</code>) is your editable training project (weights + optimizer state + iteration counter) that lets you pause and resume training to higher iterations. A <strong><code>.dfm</code></strong> (<code>outputs\characters\&lt;name&gt;.dfm</code>) is the exported, read-only ONNX model used by FaceFusion's <code>deep_swapper</code> (inputs <code>in_face:0</code> + <code>morph_value:0</code> → face + masks).</p>
+            </div>
+            <div class="term-card" id="term-dfm-morph">
+              <h4>Character Morph Strength (0–100%)</h4>
+              <p>Controls how strongly the <code>.dfm</code> character's facial structure is blended over the target face (supported natively by <code>AMP</code> and <code>LIAE-UDT</code> models). <code>100%</code> applies the full character likeness; lower values retain more of the target's bone structure.</p>
+            </div>
+            <div class="term-card" id="term-option-a">
+              <h4>3D Multi-Angle Pack Generator</h4>
+              <p>Extracts 3D canonical feature volumes from your sharpest frontal photos or video frames via LivePortrait ONNX, renders a balanced 3D yaw/pitch/roll + expression schedule, rejects identity-drifted frames using <strong>ArcFace cosine similarity</strong>, aligns kept crops to <code>dfl_whole_face</code> (512px), and saves <code>xseg_3</code> masks + a contact sheet into <code>outputs\angle_packs\</code>.</p>
+            </div>
+            <div class="term-card" id="term-option-c1">
+              <h4>Character Model Trainer (Loss &amp; Augmentation)</h4>
+              <p>Trains in PyTorch <code>bfloat16</code> with full FP32 loss calculation combining an <strong>eyes &amp; mouth spatial priority weight map</strong>, <strong>L1</strong>, dual-scale <strong>DSSIM (7px &amp; 11px)</strong>, <strong>Sobel edge sharpness</strong>, and <strong>L1 + BCE mask loss</strong>. Encoder inputs receive horizontal flips, affine jitter, 5×5 elastic grid warps, color jitter, and FaceFusion unsharp-mask simulation.</p>
+            </div>
+            <div class="term-card" id="term-forge-videos">
+              <h4>Training Videos (Auto Face Extraction)</h4>
+              <p>Drop one or more videos of your character (alone or alongside photos). Samples frames at your chosen interval, drops duplicate consecutive frames and bottom-tail motion blur, locks onto your character via ArcFace identity matching (or auto-clusters the dominant face if video-only), aligns to <code>dfl_whole_face</code>, and creates <code>xseg_3</code> masks automatically.</p>
+            </div>
+            <div class="term-card" id="term-generic-dst">
+              <h4>Generic Target Face Bank (<code>generic_dst</code>)</h4>
+              <p>Optional pool of aligned faces from diverse people stored in <code>character_forge_tool\generic_dst</code>. When ≥ 8 faces exist, the trainer uses real diverse faces for the target branch; otherwise it automatically runs Domain-Randomized Universal Mode. Extracting faces from 1–2 varied videos improves generalization onto unseen target faces.</p>
+            </div>
+            <div class="term-card" id="term-pretrained-bases">
+              <h4>Pretrained Base Models &amp; 2-Stage Training (Warp → Polish)</h4>
+              <p>Start training from multi-million-iteration DeepFaceLab pretrained weights in <code>character_forge_tool\pretrained\</code>: <strong>AMP 256 WF</strong> (6.1M iters, frozen <code>inter</code> projections, best for reusable characters across many videos) or <strong>SAEHD 256 WF LIAE-UDT</strong> (3.9M iters, lighter ~392 MB <code>.dfm</code>, best for max 1-to-1 detail). With <strong>2-Stage Training</strong> enabled, the first 75% of iterations run with elastic warp ON to master angles/expressions, and the final 25% disable elastic warp at <code>0.5×</code> LR to lock in crisp eyes, teeth, and skin pores.</p>
+            </div>
+          </div>
+        </div>
+      </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 4: SETTINGS ==================== -->
+    <section class="tab-panel" id="tab-settings">
+      <div class="page-band band-light">
+        <div class="bg-lines" aria-hidden="true">
+          <span class="bg-line"></span>
+          <span class="bg-line"></span>
+          <span class="bg-line"></span>
+          <span class="bg-line"></span>
+          <span class="bg-line"></span>
+        </div>
+        <div class="container">
+      <div class="card ticket">
+        <div class="ticket-head">
+          <h2>
+            <span class="title-with-help">Storage Paths <button type="button" class="guide-chip" data-guide="dict-settings" title="Open Settings in Help">?</button></span>
+          </h2>
+          <span class="muted small mono" id="settings-file-path">settings.json</span>
+        </div>
+        <div class="ticket-body">
+          <div class="section-desc">
+            Choose where R - STUDIO saves finished renders, stores temporary session files, and locates each local AI engine. Click <strong>Browse...</strong> to pick any folder on your PC.
+          </div>
+
+          <div class="path-list">
+            <div class="path-row">
+              <label for="set-outputs-dir">Outputs Folder</label>
+              <input type="text" id="set-outputs-dir" class="mono" />
+              <button type="button" class="btn btn-sm btn-secondary btn-browse" data-target="#set-outputs-dir" data-title="Select Outputs Folder">Browse...</button>
+              <span class="path-status" id="chk-outputs-dir">...</span>
+            </div>
+            <div class="path-row">
+              <label for="set-characters-dir">Characters (.dfm) Folder</label>
+              <input type="text" id="set-characters-dir" class="mono" />
+              <button type="button" class="btn btn-sm btn-secondary btn-browse" data-target="#set-characters-dir" data-title="Select Characters (.dfm) Folder">Browse...</button>
+              <span class="path-status" id="chk-characters-dir">...</span>
+            </div>
+            <div class="path-row">
+              <label for="set-angle-packs-dir">Angle Packs Folder</label>
+              <input type="text" id="set-angle-packs-dir" class="mono" />
+              <button type="button" class="btn btn-sm btn-secondary btn-browse" data-target="#set-angle-packs-dir" data-title="Select Angle Packs Folder">Browse...</button>
+              <span class="path-status" id="chk-angle-packs-dir">...</span>
+            </div>
+            <div class="path-row">
+              <label for="set-checkpoints-dir">Checkpoints Folder</label>
+              <input type="text" id="set-checkpoints-dir" class="mono" />
+              <button type="button" class="btn btn-sm btn-secondary btn-browse" data-target="#set-checkpoints-dir" data-title="Select Checkpoints Folder">Browse...</button>
+              <span class="path-status" id="chk-checkpoints-dir">...</span>
+            </div>
+            <div class="path-row">
+              <label for="set-session-dir">Temp Session Folder</label>
+              <input type="text" id="set-session-dir" class="mono" />
+              <button type="button" class="btn btn-sm btn-secondary btn-browse" data-target="#set-session-dir" data-title="Select Temporary Session Folder">Browse...</button>
+              <span class="path-status" id="chk-session-dir">...</span>
+            </div>
+            <div class="path-row">
+              <label for="set-temp-dir">Temp Work Folder</label>
+              <input type="text" id="set-temp-dir" class="mono" />
+              <button type="button" class="btn btn-sm btn-secondary btn-browse" data-target="#set-temp-dir" data-title="Select Temporary Work Folder">Browse...</button>
+              <span class="path-status" id="chk-temp-dir">...</span>
+            </div>
+            <div class="divider"></div>
+            <div class="path-row">
+              <label for="set-tool1-dir">Face Swap Engine (FaceFusion)</label>
+              <input type="text" id="set-tool1-dir" class="mono" />
+              <button type="button" class="btn btn-sm btn-secondary btn-browse" data-target="#set-tool1-dir" data-title="Select Face Swap Engine Folder">Browse...</button>
+              <span class="path-status" id="chk-tool1-dir">...</span>
+            </div>
+            <div class="path-row">
+              <label for="set-tool2-dir">Image Edit Engine (ComfyUI)</label>
+              <input type="text" id="set-tool2-dir" class="mono" />
+              <button type="button" class="btn btn-sm btn-secondary btn-browse" data-target="#set-tool2-dir" data-title="Select Image Edit Engine Folder">Browse...</button>
+              <span class="path-status" id="chk-tool2-dir">...</span>
+            </div>
+            <div class="path-row">
+              <label for="set-tool3-dir">Accessory Overlay Engine</label>
+              <input type="text" id="set-tool3-dir" class="mono" />
+              <button type="button" class="btn btn-sm btn-secondary btn-browse" data-target="#set-tool3-dir" data-title="Select Accessory Overlay Engine Folder">Browse...</button>
+              <span class="path-status" id="chk-tool3-dir">...</span>
+            </div>
+            <div class="path-row">
+              <label for="set-tool5-dir">Character Forge Engine</label>
+              <input type="text" id="set-tool5-dir" class="mono" />
+              <button type="button" class="btn btn-sm btn-secondary btn-browse" data-target="#set-tool5-dir" data-title="Select Character Forge Engine Folder">Browse...</button>
+              <span class="path-status" id="chk-tool5-dir">...</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card ticket">
+        <div class="ticket-head">
+          <h2>Session &amp; Startup Behavior</h2>
+        </div>
+        <div class="ticket-body">
+          <div class="section-desc compact">
+            Control how R - STUDIO starts up and manages temporary session files.
+          </div>
+          <div class="row-2">
+            <div class="field check-field">
+              <label><input type="checkbox" id="set-auto-clear" checked /> Auto-clear temporary session inputs on startup &amp; exit</label>
+            </div>
+            <div class="field check-field">
+              <label><input type="checkbox" id="set-auto-browser" checked /> Automatically open browser tab on launch</label>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card ticket">
+        <div class="ticket-head">
+          <h2>
+            <span class="title-with-help">Default Studio Presets <button type="button" class="guide-chip" data-guide="term-set-defaults" title="Open Default Presets in Help">?</button></span>
+          </h2>
+        </div>
+        <div class="ticket-body">
+          <div class="section-desc compact">
+            These values are automatically pre-selected on the <strong>Studio</strong> tab every time you open the app.
+          </div>
+          <div class="row-4">
+            <div class="field">
+              <label for="set-def-swapper">Default Swapper</label>
+              <select id="set-def-swapper">
+                <option value="hyperswap_1a_256">hyperswap_1a_256</option>
+                <option value="hyperswap_1b_256">hyperswap_1b_256</option>
+                <option value="inswapper_128_fp16">inswapper_128_fp16</option>
+                <option value="simswap_256">simswap_256</option>
+                <option value="blendswap_256">blendswap_256</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="set-def-enhancer">Default Enhancer</label>
+              <select id="set-def-enhancer">
+                <option value="gpen_bfr_512">gpen_bfr_512</option>
+                <option value="codeformer">codeformer</option>
+                <option value="gfpgan_1.4">gfpgan_1.4</option>
+                <option value="none">Disabled</option>
+              </select>
+            </div>
+            <div class="field">
+              <label>Default Blend: <strong id="lbl-set-blend">55</strong></label>
+              <input type="range" id="set-def-blend" min="0" max="100" step="5" value="55" />
+            </div>
+            <div class="field">
+              <label for="set-def-occluder">Default Occluder</label>
+              <select id="set-def-occluder">
+                <option value="xseg_3">xseg_3 (Best)</option>
+                <option value="xseg_2">xseg_2</option>
+                <option value="xseg_1">xseg_1</option>
+              </select>
+            </div>
+          </div>
+          <div class="row-4">
+            <div class="field">
+              <label>Default Image Scale: <strong id="lbl-set-size">1024</strong> px</label>
+              <input type="range" id="set-def-size" min="512" max="1280" step="128" value="1024" />
+            </div>
+            <div class="field">
+              <label>Deflicker Strength: <strong id="lbl-set-stab">0.55</strong></label>
+              <input type="range" id="set-def-stab" min="0.2" max="0.9" step="0.05" value="0.55" />
+            </div>
+            <div class="field check-field">
+              <label><input type="checkbox" id="set-def-expr" checked /> Expression Restorer ON</label>
+            </div>
+            <div class="field check-field">
+              <label><input type="checkbox" id="set-def-lora" checked /> 4-Step Fast LoRA ON</label>
+            </div>
+          </div>
+          <div class="field check-field">
+            <label><input type="checkbox" id="set-def-stabilize" /> Video Optical-Flow Deflicker ON by default</label>
+          </div>
+
+          <div class="divider"></div>
+          <h3 class="section-label">Hardware Performance &amp; Advanced Engine Tuning</h3>
+          <div class="row-4">
+            <div class="field">
+              <label for="set-def-threads">GPU Execution Threads</label>
+              <select id="set-def-threads">
+                <option value="1">1 (Low VRAM / Laptop)</option>
+                <option value="2">2 (6–8 GB VRAM)</option>
+                <option value="4" selected>4 (12–16 GB VRAM · Recommended)</option>
+                <option value="6">6 (16+ GB High Throughput)</option>
+                <option value="8">8 (24 GB+ VRAM)</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="set-def-vram">VRAM Memory Strategy</label>
+              <select id="set-def-vram">
+                <option value="tolerant" selected>tolerant (Fastest · 12–16 GB)</option>
+                <option value="moderate">moderate (Balanced · 6–8 GB)</option>
+                <option value="strict">strict (Minimum VRAM · 4 GB)</option>
+              </select>
+            </div>
+            <div class="field">
+              <label>Expression Factor: <strong id="lbl-set-expr-factor">80</strong></label>
+              <input type="range" id="set-def-expr-factor" min="0" max="100" step="5" value="80" />
+            </div>
+            <div class="field">
+              <label>Accessory Smooth: <strong id="lbl-set-fx-smooth">0.65</strong></label>
+              <input type="range" id="set-def-fx-smooth" min="0.0" max="0.95" step="0.05" value="0.65" />
+            </div>
+          </div>
+          <div class="row-4">
+            <div class="field">
+              <label for="set-def-stab-radius">Deflicker Frame Radius</label>
+              <select id="set-def-stab-radius">
+                <option value="1">1 (±1 frame · Sharpest)</option>
+                <option value="2" selected>2 (±2 frames · Balanced)</option>
+                <option value="3">3 (±3 frames · Smoother)</option>
+                <option value="4">4 (±4 frames · Max Smooth)</option>
+              </select>
+            </div>
+            <div class="field">
+              <label>Default Character Morph: <strong id="lbl-set-dfm-morph">100</strong>%</label>
+              <input type="range" id="set-def-dfm-morph" min="0" max="100" step="5" value="100" />
+            </div>
+            <div class="field">
+              <label for="set-def-forge-iters">Default Forge Iterations</label>
+              <select id="set-def-forge-iters">
+                <option value="5000">5,000</option>
+                <option value="15000" selected>15,000 (Pretrained)</option>
+                <option value="20000">20,000</option>
+                <option value="50000">50,000</option>
+                <option value="100000">100,000</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="set-def-forge-bs">Default Forge Batch Size</label>
+              <select id="set-def-forge-bs">
+                <option value="4">4 (Low VRAM)</option>
+                <option value="6">6 (16 GB AMP Safe)</option>
+                <option value="8" selected>8 (Recommended)</option>
+                <option value="12">12</option>
+                <option value="16">16</option>
+              </select>
+            </div>
+          </div>
+          <div class="field check-field">
+            <label><input type="checkbox" id="set-def-forge-twostage" checked /> Character Forge 2-Stage Training (Warp → Polish) ON by default</label>
+          </div>
+
+          <div class="settings-bar">
+            <span class="save-msg" id="settings-save-msg"></span>
+            <div class="inline-controls">
+              <button type="button" class="btn btn-secondary" id="btn-reset-settings">Reset to Defaults</button>
+              <button type="button" class="btn btn-accent" id="btn-save-settings">Save Settings</button>
+            </div>
+          </div>
+        </div>
+      </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="/static/app.js?v=2.13"></script>
+</body>
+</html>

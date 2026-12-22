@@ -1,0 +1,7 @@
+# Self-contained dependencies for Tool 4: studio_app (Unified Local Web Interface)
+# Zero heavy ML packages — orchestrates Tool 1, Tool 2, and Tool 3 cleanly in their own venvs.
+
+fastapi>=0.115.0
+uvicorn>=0.34.0
+python-multipart>=0.0.18
+Pillow>=11.0.0

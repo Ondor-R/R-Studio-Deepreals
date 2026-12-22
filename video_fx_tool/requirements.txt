@@ -1,0 +1,16 @@
+# Self-contained dependencies for Tool 3: video_fx_tool
+# Targeted for NVIDIA RTX 5060 Ti (CUDA 13+) inside local .venv
+
+numpy==2.5.4
+opencv-python-headless==5.0.0.93
+onnxruntime-gpu==1.31.0
+Pillow==11.3.0
+tqdm==4.70.1
+
+# Local CUDA 13 & cuDNN 9 runtime libraries (no global CUDA toolkit required)
+nvidia-cublas>=13.0
+nvidia-cuda-nvrtc>=13.0
+nvidia-cuda-runtime>=13.0
+nvidia-cudnn-cu13>=9.0
+nvidia-cufft>=12.0
+nvidia-curand>=10.4

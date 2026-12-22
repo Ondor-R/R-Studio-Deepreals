@@ -1,0 +1,15 @@
+# Self-contained dependencies for Tool 2: comfyui_image_studio
+# Targeted for NVIDIA RTX 5060 Ti (Blackwell sm_120, CUDA 12.8) inside local .venv
+
+--extra-index-url https://download.pytorch.org/whl/cu128
+torch
+torchvision
+torchaudio
+
+# ComfyUI core requirements
+-r ComfyUI/requirements.txt
+
+# GGUF model loader (ComfyUI-GGUF) & model downloader
+gguf>=0.13.0
+huggingface-hub>=0.30.0
+websocket-client>=1.8.0

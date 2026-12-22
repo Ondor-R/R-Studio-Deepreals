@@ -1,0 +1,93 @@
+# ==============================================================================
+# Deepreals (R-STUDIO) — Public Repository .gitignore
+# Excludes personal media, local paths/sessions, third-party upstream repos,
+# AI model weights, virtual environments, and portable binaries.
+# ==============================================================================
+
+# --- Python / Virtual Environments ---
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.venv/
+venv/
+.pytest_cache/
+.mypy_cache/
+
+# --- OS / IDE / Logs / Caches ---
+.DS_Store
+Thumbs.db
+desktop.ini
+*.log
+*.tmp
+.vscode/
+.idea/
+.hf_cache/
+.temp/
+.jobs/
+
+# --- Personal Data, Session Uploads & Machine-Local Settings ---
+data_racks/
+inputs/
+outputs/
+studio_app/.session/
+studio_app/.temp/
+studio_app/library/
+studio_app/settings.json
+facefusion_tool/inputs/
+facefusion_tool/outputs/
+facefusion_tool/.jobs/
+facefusion_tool/.temp/
+comfyui_image_studio/outputs/
+comfyui_image_studio/.comfy_server.log
+video_fx_tool/outputs/
+video_fx_tool/.temp/
+character_forge_tool/generic_dst/
+character_forge_tool/outputs/
+
+# --- Embedded Third-Party Upstream Repositories & Portable Binaries ---
+# Cloned/installed separately during setup (see README.md) to respect upstream
+# licenses and avoid nested git repositories.
+facefusion_tool/facefusion/
+facefusion_tool/tools/
+comfyui_image_studio/ComfyUI/
+
+# --- AI Model Weights, Checkpoints & Pretrained Packs ---
+video_fx_tool/models/
+character_forge_tool/pretrained/
+character_forge_tool/models/
+*.onnx
+*.gguf
+*.safetensors
+*.ckpt
+*.pt
+*.pth
+*.bin
+*.dfm
+*.npy
+*.dat
+*.hash
+
+# --- Local Design Source Files ---
+*.figcraft
+
+# --- Accidental Personal Media Safety Net ---
+# Keep only the synthetic UI assets & portfolio showcase PNGs explicitly allowed below.
+*.mp4
+*.mov
+*.mkv
+*.avi
+*.webm
+*.wav
+*.mp3
+*.flac
+*.jpg
+*.jpeg
+*.webp
+*.bmp
+*.tif
+*.tiff
+*.gif
+*.png
+!studio_app/static/assets/*.png
+!portfolio_exports/*.png
