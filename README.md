@@ -2,9 +2,15 @@
 
 **A 100% local, offline-first modular AI media workstation** uniting four isolated GPU inference/training engines behind a single lightweight FastAPI web studio (`http://127.0.0.1:7870`).
 
-![Deepreals R-STUDIO Overview](portfolio_exports/R-STUDIO-Hero-03-Dual-Band-Split.png)
+![Deepreals R-STUDIO Overview](.github/assets/R-STUDIO-Hero-03-Dual-Band-Split.png)
 
 > **Privacy-First & Offline:** Every tool runs strictly on your local machine with telemetry disabled (`HF_HUB_OFFLINE=1`, `HF_HUB_DISABLE_TELEMETRY=1`, `GRADIO_ANALYTICS_ENABLED=False`). Uploaded Studio inputs live in a temporary session folder (`.session/`) that is automatically cleared on startup and shutdown.
+
+---
+
+## App in Action
+
+![Deepreals R-STUDIO App In Action](.github/assets/R-STUDIO-App-In-Action.gif)
 
 ---
 
@@ -23,8 +29,8 @@ Each engine runs in its own isolated Python virtual environment (`.venv`) so CUD
 <details>
 <summary>More UI Previews (Light & Dark Bands)</summary>
 
-![Editorial Light UI](portfolio_exports/R-STUDIO-Hero-01-Editorial-Light.png)
-![Cyberpunk Dark UI](portfolio_exports/R-STUDIO-Hero-02-Cyberpunk-Dark.png)
+![Editorial Light UI](.github/assets/R-STUDIO-Hero-01-Editorial-Light.png)
+![Cyberpunk Dark UI](.github/assets/R-STUDIO-Hero-02-Cyberpunk-Dark.png)
 
 </details>
 
@@ -62,8 +68,6 @@ Deepreals/
 │   ├── requirements.txt
 │   ├── run_forge.py
 │   └── forge/
-├── portfolio_exports/        # Synthetic UI showcase mockups
-├── STUDIO_INTERFACE_SPEC.md  # Detailed API & CLI reference
 ├── LICENSE                   # MIT License (original code only)
 └── README.md
 ```
@@ -214,7 +218,7 @@ Each engine also works standalone from its own folder:
 - **Tool 3:** `.venv\Scripts\python.exe run_video_fx.py apply --video clip.mp4 --accessory hat.png --accessory-type head --hair-color burgundy`
 - **Tool 5:** `.venv\Scripts\python.exe run_forge.py angles --source-dir my_faces --name my_char --count 72`
 
-See each tool's individual `README.md` and [`STUDIO_INTERFACE_SPEC.md`](STUDIO_INTERFACE_SPEC.md) for full CLI flags and API endpoints.
+See each tool's individual `README.md` for full CLI flags and options.
 
 ---
 

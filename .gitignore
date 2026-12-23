@@ -68,11 +68,12 @@ character_forge_tool/models/
 *.dat
 *.hash
 
-# --- Local Design Source Files ---
+# --- Local Design Source & Portfolio Export Folders ---
 *.figcraft
+portfolio_exports/
 
 # --- Accidental Personal Media Safety Net ---
-# Keep only the synthetic UI assets & portfolio showcase PNGs explicitly allowed below.
+# Keep only the synthetic UI assets & README showcase media explicitly allowed below.
 *.mp4
 *.mov
 *.mkv
@@ -90,4 +91,5 @@ character_forge_tool/models/
 *.gif
 *.png
 !studio_app/static/assets/*.png
-!portfolio_exports/*.png
+!.github/assets/*.png
+!.github/assets/*.gif
